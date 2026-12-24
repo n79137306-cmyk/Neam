@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05040a"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACa0lEQVR42u3dsU3DQBSA4WdESWUhmQEoKSyYhCkoaGACKxNAQ5EpmIEBoKKkoaOgZAAWsC3FYPvO931lUBTs/DpbjyOpmroNmOrIKUBACAgBISAQEAJCQAgIBISAEBACAgEhIASEgEBACAgBISAEBAJCQAgIAYGAEBACQkAgIOZwvOSL3bw9HvqU/eVdyW9P+mfMCoSAEBACQkAgIAREmAPF3IOQLY2IJsx7rEC4hCEgpwABISAEhIBAQER5g8Td80/v4931SRw4fEt2wDhhWjh0WsbPjBUIlzAEBAJCQAgIAUHkt6FswiAkx81ZI4dpBcIlDASEgBAQAgIBISDCIDHS2h7l8K1ACAgBISAQEAJCQGxW1dRt+LytMszxL5dWIASEgBAQAgIBISAERNhQloD91e3Qj76+33sf7z5fHIsVCJcwBAQCQkAICAFB/NscaPVdY2enF/2/2OtTdm/DMscyx2f7W4FwCUNACAgBgYAQEAJCQCAgBISAEBAICAEhIMKGsoWssjts9/DR+3h3f57dsViBEBACAgEhIASEgEBARAGDxFX8cWBoBQIBISDcA0WOn/869FfPCU+xAoGAEBBbuwca+Vir3L/ycuRex1deWoEQEAJCQFDwIHFk9Dd0E13stNAKhIAQEO6BSr89wgqEgBAQAgIBISAERK6qpm4Xe7HcN5pFqbvGrEAICAEhIBAQAkJACIgwSFxwkBhmjJHrwNAKhIAQEAICASEgBESYA2EFAgEhIASEgEBACAgBISAQEAJCQAgIBISAEBACAgEhIASEgBAQCAgBISAEBAJCQAgIAYGAEBBJ+QXoX1kvDWuFBgAAAABJRU5ErkJggg=="><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACa0lEQVR42u3dsU3DQBSA4WdESWUhmQEoKSyYhCkoaGACKxNAQ5EpmIEBoKKkoaOgZAAWsC3FYPvO931lUBTs/DpbjyOpmroNmOrIKUBACAgBISAQEAJCQAgIBISAEBACAgEhIASEgEBACAgBISAEBAJCQAgIAYGAEBACQkAgIOZwvOSL3bw9HvqU/eVdyW9P+mfMCoSAEBACQkAgIAREmAPF3IOQLY2IJsx7rEC4hCEgpwABISAEhIBAQER5g8Td80/v4931SRw4fEt2wDhhWjh0WsbPjBUIlzAEBAJCQAgIAUHkt6FswiAkx81ZI4dpBcIlDASEgBAQAgIBISDCIDHS2h7l8K1ACAgBISAQEAJCQGxW1dRt+LytMszxL5dWIASEgBAQAgIBISAERNhQloD91e3Qj76+33sf7z5fHIsVCJcwBAQCQkAICAFB/NscaPVdY2enF/2/2OtTdm/DMscyx2f7W4FwCUNACAgBgYAQEAJCQCAgBISAEBAICAEhIMKGsoWssjts9/DR+3h3f57dsViBEBACAgEhIASEgEBARAGDxFX8cWBoBQIBISDcA0WOn/869FfPCU+xAoGAEBBbuwca+Vir3L/ycuRex1deWoEQEAJCQFDwIHFk9Dd0E13stNAKhIAQEO6BSr89wgqEgBAQAgIBISAERK6qpm4Xe7HcN5pFqbvGrEAICAEhIBAQAkJACIgwSFxwkBhmjJHrwNAKhIAQEAICASEgBESYA2EFAgEhIASEgEBACAgBISAQEAJCQAgIBISAEBACAgEhIASEgBAQCAgBISAEBAJCQAgIAYGAEBBJ+QXoX1kvDWuFBgAAAABJRU5ErkJggg==">
+<title>Вайбик</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#05040a;color:#f4f1ff}
+body{font-family:system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;font-size:15px;padding:14px;border-radius:30px;border:1px solid #fff3;background:#ffffff14;color:inherit;backdrop-filter:blur(12px)}
+button:active{background:#ffffff38}
+input{font:inherit;font-size:16px;padding:14px 18px;border-radius:30px;border:1px solid #fff3;background:#000a;color:inherit;min-width:0;width:100%;box-sizing:border-box}
+#top{position:fixed;left:14px;right:14px;top:max(14px,env(safe-area-inset-top));pointer-events:none}
+#title{font:300 30px Georgia,serif}#mood{font-size:14px;opacity:.65;margin:2px 0 10px}
+.st{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0;opacity:.85}.st span{width:62px}
+.st i{display:block;width:120px;height:7px;border-radius:5px;background:#fff2;overflow:hidden}.st b{display:block;height:100%;background:#7ee0c0}
+#bottom{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px}.row button{flex:1;padding:14px 6px}
+#send{flex:none;width:54px}
+.sheet{position:fixed;inset:0;z-index:5;background:#0b0913f5;display:none;flex-direction:column;gap:8px;padding:16px;overflow:auto}
+.sheet h2{font:300 28px Georgia,serif;margin:4px 0}.sheet>*{flex:none}
+#log,#slog{flex:1!important;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#log div,#slog div{max-width:82%;padding:11px 15px;border-radius:18px;background:#ffffff14;white-space:pre-wrap;line-height:1.4;align-self:flex-start;user-select:text}
+#log div.me,#slog div.me{align-self:flex-end;background:#5b3cff}
+</style><style id="skin"></style><style id="shape"></style></head><body>
+<canvas id="c"></canvas>
+<div id="top"><div id="title"></div><div id="mood"></div><div id="stats"></div></div>
+<div id="bottom">
+<div class="row"><input id="q" placeholder="Скажи ему или попроси нарисовать" enterkeyhint="send"><button id="send">➤</button></div>
+<div class="row"><button id="feed">Покормить</button><button id="play">Играть</button><button id="menuBtn">Меню</button></div></div>
+
+<div class="sheet" id="menu"><h2>Меню</h2>
+<button data-a="vibe">Сменить вайб</button><button data-a="songs">Песни под вайб</button><button data-a="sleep">Уложить спать / разбудить</button>
+<button data-a="things">Мои вещи</button><button data-a="invent">Пусть придумает вещь</button><button data-a="drive">Покататься</button><button data-a="revive">Оживить вещь</button><button data-a="friend">Позвать друга</button><button data-a="self">Сам обставляет комнату: вкл</button><button data-a="theme">Новогоднее оформление</button><button data-a="color">Перекрасить</button><button data-a="name">Дать имя</button>
+<button data-a="sound">Звук: выкл</button><button data-a="voice">Голос: вкл</button><button data-a="chat">Чат</button><button data-a="subs">Подписка</button><button data-a="school">Учёба (FDM)</button><button data-a="key">Ключ OpenRouter</button><div id="extra" style="display:flex;flex-direction:column;gap:8px"></div><button data-a="check">Проверить связь</button><button data-a="close">Закрыть</button></div>
+<div class="sheet" id="list"><h2 id="lh"></h2><div id="items" class="sheet" style="position:static;display:flex;padding:0;background:none"></div><button data-close>Закрыть</button></div>
+<div class="sheet" id="chat"><div class="row"><button data-close>Назад</button><button id="newc">Новый чат</button></div><div id="log"></div><input id="m" placeholder="Сообщение" enterkeyhint="send"><button id="snd">Отправить</button></div>
+<div class="sheet" id="subs"><h2>Подписка</h2><p id="pnow"></p>
+<p><b>Free</b>: 500 сообщений в день.</p><p><b>X+</b>: 3000 сообщений в день, котик сам придумывает вайбы.</p><p><b>FDM</b>: всё из X+, графика лучше, ответы точнее, режим «Учёба» с фото и свободная разговорная речь с матом.</p>
+<input id="code" placeholder="Код" autocomplete="off" autocapitalize="characters"><button id="act">Активировать</button><button data-close>Закрыть</button></div>
+<div class="sheet" id="school"><div class="row"><button id="sback">Предметы</button><button id="sclear">Очистить</button><button data-close>Закрыть</button></div><h2 id="sname"></h2><div id="slog"></div>
+<input id="file" type="file" accept="image/*" style="display:none"><div class="row"><button id="photo">📷 Фото</button><input id="sm" placeholder="Задание или вопрос" enterkeyhint="send"></div><button id="ssend">Отправить</button><div class="row"><button id="test">📝 Тест</button><button id="aloud">🔊 Вслух</button></div></div>
+<div class="sheet" id="quiz"><h2 id="qh"></h2><p id="qt" style="font-size:18px;line-height:1.4;margin:4px 0"></p><div id="qo" style="display:flex;flex-direction:column;gap:8px"></div><p id="qe" style="line-height:1.4"></p><button id="qn">Дальше</button><button id="qx">К предмету</button></div>
+<div class="sheet" id="nbox"><h2>Как его зовут?</h2><input id="nin" maxlength="20" placeholder="Имя" enterkeyhint="done"><button id="nsave">Сохранить</button><button data-close>Закрыть</button></div>
+<div class="sheet" id="kbox"><h2>Ключ OpenRouter</h2><p id="kmsg">Вставь ключ один раз. Он хранится на этом телефоне.</p><input id="kin" type="password" placeholder="sk-or-v1-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="ksave">Сохранить</button><button id="kdel">Удалить ключ</button><button data-close>Закрыть</button></div>
+
+<script>
+const $=id=>document.getElementById(id), rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0], clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// вайбы: название, фраза, цвета фона, ноты, темп, любимые занятия
+const V={
+ morning:['Утренняя зарядка','Подъём! Я уже бегаю.',['#ff9a3d','#ffd86b','#ff5d8f'],[196,247,294,392],1.3,['run','jump','jump']],
+ sunny:['Солнечный скакун','Энергии на троих!',['#00c2ff','#7bff9a','#ffe14d'],[220,277,330,440],1.6,['run','jump','spin']],
+ dance:['Танцпол','Ноги сами пляшут.',['#ff004c','#ff8a00','#7b00ff'],[147,220,294,370],2,['dance','dance','spin']],
+ dreamy:['Мечтатель','Смотрю, как плывут мысли.',['#8d86b8','#4f6d8f','#b7a6c9'],[123,185,233,277],.6,['idle','walk','idle']],
+ evening:['Тёплый вечер','Никуда не надо. Вообще никуда.',['#ff7a3d','#ffc46b','#c2306b'],[131,196,247,330],.7,['walk','idle','dance']],
+ night:['Ночная трасса','Город далеко, ехать ещё долго.',['#3b2bff','#00d1ff','#ff2e88'],[110,165,220,262],.8,['walk','run','idle']],
+ deep:['Тихая ночь','Тсс… почти сплю.',['#003b8e','#00a88f','#27216b'],[73,110,147,220],.4,['sleep','sleep','idle']]};
+function pool(){const h=new Date().getHours();return h<5?['deep','night','dreamy']:h<11?['morning','sunny','dreamy']:h<17?['sunny','dance','dreamy']:h<23?['evening','dance','night']:['night','deep','evening']}
+
+const S=Object.assign({name:'Вайбик',color:'#7ee0c0',food:80,joy:80,power:80,items:[],record:0,at:Date.now()},store.get('vaibik',{}));
+const away=Math.max(0,(Date.now()-S.at)/36e5);
+S.food=clamp(S.food-away*8,5,100);S.joy=clamp(S.joy-away*5,5,100);S.power=clamp(S.power+away*25,0,100);
+const save=()=>{S.at=Date.now();store.set('vaibik',S)};
+
+let W,H,ground,R,vibe,vibeLeft=0;
+const P={x:0,y:0,vy:0,tx:0,dir:1,act:'idle',left:2,squash:0};
+let food=[],fx=[],stars=[],game=0,score=0,say='',sayLeft=0;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);ground=H-175;R=clamp(Math.min(W,H)*.13,34,70)}
+const c=$('c'),x=c.getContext('2d');addEventListener('resize',size);size();P.x=P.tx=W/2;
+
+function speak(t,sec=5){say=String(t).slice(0,160);sayLeft=sec}
+function setVibe(k){
+  vibe=k||pick(pool().filter(n=>n!==vibe));vibeLeft=rnd(90,240);
+  const v=V[vibe];speak(v[1]);$('mood').textContent='Вайб: '+v[0];tune();
+}
+const USES=['sleep','sit','play','eat','look','ride'];
+function useOf(i){
+  if(USES.includes(i.use))return i.use;
+  const n=i.name.toLowerCase();
+  return /мото|машин|авто|велос|самокат|скейт|ракет|поезд|лодк/.test(n)?'ride':/кроват|лежан|подушк|гамак|плед/.test(n)?'sleep':/диван|стул|кресл|пуф|кач|ковёр|ковер/.test(n)?'sit':/мяч|игруш|клуб|мыш|барабан|скейт/.test(n)?'play':/миск|торт|аквариум|рыб|холодильник|ед/.test(n)?'eat':'look';
+}
+const inRoom=()=>S.items.filter(i=>i.on&&i.place==='ground');
+function ride(i){
+  if(game)return;
+  stop();P.ride=i;P.act='ride';P.left=14;P.y=P.vy=0;P.tx=P.x<W/2?W-R:R;S.joy=clamp(S.joy+8,0,100);
+  speak('Поехали! У меня '+i.name,4);meow();
+}
+// живые предметы гуляют сами
+function live(i,dt){
+  i.dir=i.dir||1;if(Math.random()<dt*.25)i.dir=-i.dir;
+  i.pos+=i.dir*dt*.07;if(i.pos<.08){i.pos=.08;i.dir=1}if(i.pos>.92){i.pos=.92;i.dir=-1}
+}
+function eyes(i){
+  const y=i.place==='sky'?-4:-(i.eyeY||40);
+  for(const s of[-12,12]){oval(s,y,8,9,'#ffffff');oval(s+i.dir*3,y+1,4,5,'#17132b')}
+}
+function revive(i){
+  if(!i||SPOT[i.place])return false;
+  i.alive=true;i.face=true;save();speak('Ого! '+i.name+' теперь живой!',5);say2('Оживил!');return true;
+}
+function goTo(i){
+  if(game)return;
+  P.using=null;P.goal=i;P.act='run';P.tx=clamp(i.pos*W,R,W-R);P.left=8;
+}
+function useItem(i){
+  P.goal=null;const u=useOf(i);
+  if(u==='ride')return ride(i);
+  P.using=i;
+  P.act=u==='sleep'?'sleep':u==='play'?'jump':'idle';P.left=u==='sleep'?12:5;
+  if(u==='play'){hop();S.joy=clamp(S.joy+6,0,100)}
+  if(u==='eat'){S.food=clamp(S.food+8,0,100);P.squash=.2}
+  if(u==='sit')S.power=clamp(S.power+5,0,100);
+  speak({sleep:'Как мягко… посплю на: ',sit:'Присяду. Тут у меня ',play:'Играю! Моя любимая вещь: ',eat:'Перекушу. Тут у меня ',look:'Люблю смотреть. Это моё: '}[u]+i.name,4);
+}
+
+function stop(){P.goal=P.using=P.ride=null}
+function act(a,sec){
+  stop();
+  P.act=a;P.left=sec||rnd(2,5);
+  if(a==='walk'||a==='run')P.tx=rnd(R,W-R);
+  if(a==='jump')hop();
+}
+function hop(p=1){if(P.y>=0)P.vy=-520*p}
+function think(){
+  if(game)return;
+  if(food.length){stop();P.act='run';P.tx=food[0].x;P.left=1;return}
+  if(S.power<12)return act('sleep',20);
+  if(S.food<25&&Math.random()<.4){speak('Я голодный…');return act('idle')}
+  if(S.joy<25&&Math.random()<.4){speak('Поиграй со мной!');return act('jump')}
+  const things=inRoom();
+  if(things.length&&Math.random()<.45)return goTo(pick(things));
+  act(pick(V[vibe][5]));
+}
+
+// звук
+let ac,gain,osc,soundOn=false,player=new Audio();
+function tune(){if(osc)osc.forEach((o,i)=>o.frequency.setTargetAtTime(V[vibe][3][i],ac.currentTime,.5))}
+function setSound(on){
+  soundOn=on;document.querySelector('[data-a=sound]').textContent='Звук: '+(on?'вкл':'выкл');
+  if(on&&!ac){
+    ac=new(window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.gain.value=0;
+    const f=ac.createBiquadFilter();f.frequency.value=800;gain.connect(f).connect(ac.destination);
+    osc=V[vibe][3].map((n,i)=>{const o=ac.createOscillator();o.type='triangle';o.frequency.value=n;o.detune.value=i*4-6;o.connect(gain);o.start();return o});
+  }
+  if(ac){ac.resume();gain.gain.setTargetAtTime(on?.05:0,ac.currentTime,.4)}
+}
+
+// вещи, которые нарисовала нейронка
+const okColor=v=>typeof v==='string'&&/^#[0-9a-f]{3,8}$/i.test(v);
+const SPOT={head:[0,-1],face:[0,-.15],neck:[0,.55],back:[0,0],hand:[1.1,.25]};
+function shapes(list){
+  list.forEach(s=>{
+    x.beginPath();let path;
+    if(s.d)path=new Path2D(s.d);else x.arc(s.x,s.y,s.r,0,7);
+    if(s.fill){x.fillStyle=s.fill;path?x.fill(path):x.fill()}
+    if(s.stroke){x.strokeStyle=s.stroke;x.lineWidth=s.width;x.lineCap=x.lineJoin='round';path?x.stroke(path):x.stroke()}
+  });
+}
+function cleanItem(it){
+  if(!it||!Array.isArray(it.shapes))return null;
+  const sh=it.shapes.slice(0,40).map(s=>{
+    if(!s)return null;
+    const o={fill:okColor(s.fill)?s.fill:null,stroke:okColor(s.stroke)?s.stroke:null,width:clamp(+s.width||3,1,20)};
+    if(!o.fill&&!o.stroke)return null;
+    if(typeof s.d==='string'&&s.d.length<1500)o.d=s.d;
+    else if([s.x,s.y,s.r].every(n=>Number.isFinite(n))&&s.r>0){o.x=s.x;o.y=s.y;o.r=s.r}
+    else return null;
+    return o;
+  }).filter(Boolean);
+  if(!sh.length)return null;
+  const place=SPOT[it.place]||it.place==='ground'||it.place==='sky'?it.place:'head';
+  return{name:String(it.name||'вещь').slice(0,30),use:it.use,alive:!!it.alive,face:!!it.face,seat:clamp(+it.seat||40,15,90),eyeY:clamp(+it.eyeY||40,10,120),place,shapes:sh,pos:rnd(.12,.88),on:true};
+}
+function wear(back){
+  S.items.filter(i=>i.on&&SPOT[i.place]&&(i.place==='back')===back).forEach(i=>{
+    x.save();x.translate(SPOT[i.place][0]*R,SPOT[i.place][1]*R);x.scale(R/60,R/60);shapes(i.shapes);x.restore();
+  });
+}
+
+function oval(px,py,rx,ry,col){x.fillStyle=col;x.beginPath();x.ellipse(px,py,rx,ry,0,0,7);x.fill()}
+const CAT=['..##..........##..', '..###........###..', '..#o##......##o#..', '..#oo########oo#..', '..##############..', '.################.', '.################.', '##################', '##################', '##################', '##################', '.################.', '.################.', '..##############..', '...############...'];
+function pet(t){
+  const sleeping=P.act==='sleep',moving=(P.act==='walk'||P.act==='run'||game)&&Math.abs(P.tx-P.x)>3;
+  const step=moving?Math.sin(t*(P.act==='walk'?9:16)):0,u=R/8;
+  const box=(cx,cy,w,h,col)=>{x.fillStyle=col;x.fillRect(cx*u,cy*u,w*u+.5,h*u+.5)};
+  x.fillStyle='#0007';x.fillRect(P.x-R*(1+P.y/600),ground,R*2*(1+P.y/600),u);
+  const seat=P.ride?(P.ride.seat||40)*R/60:P.using&&['sleep','sit'].includes(useOf(P.using))?R*.35:0;
+  x.save();x.translate(P.x,ground+P.y-R*1.05-seat);
+  if(P.act==='spin')x.rotate(t*9);
+  if(P.act==='dance'){x.translate(Math.sin(t*7)*R*.3,-Math.abs(Math.sin(t*7))*R*.35);x.rotate(Math.sin(t*7)*.25)}
+  const br=Math.sin(t*(sleeping?1.5:3))*.03+P.squash;
+  x.scale(1+br,1-br);
+  aura();
+  wear(true);
+  // хвост
+  for(let i=0;i<6;i++)box(-P.dir*(8+i)-1,5-i+Math.round(Math.sin(t*(sleeping?1:5)+i*.6)*i*.25),2,2,S.color);
+  // лапы
+  for(const [px,f] of [[-6,step],[3,-step]])box(px,7-Math.max(0,f)*2,3,2,S.color);
+  CAT.forEach((r,j)=>[...r].forEach((q,i)=>{if(q!=='.')box(i-9,j-8,1,1,q==='o'?'#ff8fb4':S.color)}));
+  box(-4,4,8,4,'#ffffff40');
+  const blink=sleeping||(t%3.7)<.13,d=P.dir>0?1:-1,ink='#17132b';
+  for(const ex of[-5,3]){
+    if(blink)box(ex+d*.5,0,2,.6,ink);
+    else{box(ex+d*.5,-2,2,3,ink);box(ex+d*.5+1,-2,1,1,'#fff')}
+    box(ex<0?ex-2:ex+2,2,2,1,'#ff6f9c99');
+  }
+  const m=d*.5,sad=S.food<25||S.joy<25;
+  box(-.5+m,1,1,1,'#ff6f9c');
+  box(-1.5+m,sad?3:2.5,1,1,ink);box(.5+m,sad?3:2.5,1,1,ink);box(-.5+m,sad?2.5:3,1,.8,ink);
+  // усы
+  for(const s of[-1,1])for(const wy of[1.5,3])box(s<0?-11:8,wy,3,.4,'#ffffffaa');
+  shine(t);
+  wear(false);x.restore();
+  if(sleeping){x.fillStyle='#fff';x.font=R*.4+'px system-ui';x.fillText('z z z',P.x+R*.9,ground-R*2-Math.sin(t*2)*8)}
+}
+
+function bubble2(t){
+  x.font='15px system-ui';const max=Math.min(250,W-40),lines=[''];
+  t.split(' ').forEach(w=>{const l=lines[lines.length-1],n=l?l+' '+w:w;x.measureText(n).width>max&&l?lines.push(w):lines[lines.length-1]=n});
+  const bw=Math.min(W-20,Math.max(...lines.map(l=>x.measureText(l).width))+28),bh=lines.length*20+18;
+  const bx=clamp(P.x-bw/2,10,Math.max(10,W-bw-10)),by=Math.max(150,ground+P.y-R*3-bh);
+  x.fillStyle='#f4f1ffee';x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,18):x.rect(bx,by,bw,bh);x.fill();
+  x.fillStyle='#17132b';lines.forEach((l,i)=>x.fillText(l,bx+14,by+24+i*20,max));
+}
+
+let prev=0,T=0,uiT=0;
+function frame(now){
+  const dt=Math.min(now-prev,50)/1000;prev=now;T+=dt;
+  if((vibeLeft-=dt)<0)nextVibe();
+  if(P.act==='sleep'){S.power=clamp(S.power+dt*3,0,100);if(S.power>=100)P.left=0}
+  else S.power=clamp(S.power-dt*(P.act==='run'||P.act==='dance'?.35:.1),0,100);
+  S.food=clamp(S.food-dt*.12,0,100);S.joy=clamp(S.joy-dt*.09,0,100);
+  if((P.left-=dt)<0&&!game)think();
+  if(game){game-=dt;P.left=1;if(Math.random()<dt*1.6&&stars.length<4)stars.push({x:rnd(30,W-30),y:150,v:rnd(70,140)});if(game<=0)endGame()}
+  if(P.ride&&Math.abs(P.tx-P.x)<4)P.tx=P.x<W/2?W-R:R;
+  if(P.goal)P.tx=clamp(P.goal.pos*W,R,W-R);
+  const sp=game?420:P.act==='ride'?260:P.act==='run'?220:P.act==='walk'?70:0,dx=P.tx-P.x;
+  if(sp&&Math.abs(dx)>2){P.dir=Math.sign(dx);P.x+=P.dir*Math.min(Math.abs(dx),sp*dt)}
+  P.x=clamp(P.x,R,W-R);
+  if(P.goal&&Math.abs(P.x-clamp(P.goal.pos*W,R,W-R))<4)useItem(P.goal);
+  P.vy+=1400*dt;P.y+=P.vy*dt;
+  if(P.y>0){if(P.vy>250)P.squash=.18;P.y=0;P.vy=0;if(P.act==='jump'&&P.left>.6)hop(rnd(.6,1.1))}
+  P.squash*=.88;
+
+  x.fillStyle='#05040a';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';
+  V[vibe][2].forEach((col,i)=>{
+    const a=T*V[vibe][4]*.4+i*2.1,px=W/2+Math.cos(a)*W*.35,py=H*.4+Math.sin(a*1.3)*H*.2;
+    const g=x.createRadialGradient(px,py,0,px,py,W*.8);g.addColorStop(0,col+'66');g.addColorStop(1,col+'00');
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+  });
+  x.globalCompositeOperation='source-over';
+  sky(T);
+  x.fillStyle='#ffffff10';x.fillRect(0,ground+6,W,H);
+  S.items.filter(i=>i.on&&(i.place==='ground'||i.place==='sky')&&i!==P.ride).forEach(i=>{
+    if(i.alive)live(i,dt);
+    const jig=P.using===i&&useOf(i)==='play'?Math.abs(Math.sin(T*9))*28:0,hopping=i.alive&&i.place==='ground'?Math.abs(Math.sin(T*5+i.pos*20))*10:0;
+    x.save();x.translate(i.pos*W,i.place==='sky'?H*.3+Math.sin(T+i.pos*9)*8:ground-jig-hopping);if(jig)x.rotate(Math.sin(T*9)*.2);
+    x.scale(R/60,R/60);shapes(i.shapes);if(i.alive&&i.face)eyes(i);x.restore();
+  });
+  food.forEach(f=>{f.y=Math.min(ground-12,f.y+360*dt);x.font='30px system-ui';x.fillText(f.e,f.x-15,f.y+10)});
+  if(food[0]&&food[0].y>=ground-12&&Math.abs(P.x-food[0].x)<R*.7){
+    food.shift();S.food=clamp(S.food+18,0,100);S.joy=clamp(S.joy+4,0,100);P.squash=.25;speak(pick(['Ням!','Вкуснота!','Ещё?','Мм-м!']),2);meow();P.left=1;P.act='idle';save();
+  }
+  pet(T);
+  if(P.ride){
+    const i=P.ride;x.save();x.translate(P.x,ground+Math.sin(T*30));x.scale(P.dir*R/60,R/60);shapes(i.shapes);x.restore();
+    i.pos=P.x/W;if(P.left<.1){stop();P.act='idle'}
+  }
+  decor(dt);
+  stars=stars.filter(s=>{
+    s.y+=s.v*dt;x.font='34px system-ui';x.fillStyle='#ffe66b';x.fillText('★',s.x-16,s.y+12);
+    return s.y<ground;
+  });
+  fx=fx.filter(f=>{f.t-=dt;f.y-=50*dt;x.font='22px system-ui';x.fillStyle='#ff6f9c';x.fillText(f.e,f.x,f.y);return f.t>0});
+  if(game){x.fillStyle='#fff';x.font='20px system-ui';x.fillText('★ '+score+'   '+Math.ceil(game)+' с',W-120,40)}
+  if((sayLeft-=dt)>0&&say)bubble2(say);
+  if((uiT-=dt)<0){uiT=1;ui()}
+  requestAnimationFrame(frame);
+}
+function ui(){
+  $('title').textContent=S.name;
+  $('stats').innerHTML=[['Сытость',S.food],['Радость',S.joy],['Энергия',S.power]].map(([n,v])=>`<div class="st"><span>${n}</span><i><b style="width:${v|0}%"></b></i></div>`).join('');
+}
+
+c.onpointerdown=e=>{
+  const px=e.clientX,py=e.clientY;
+  if(game){
+    const i=stars.findIndex(s=>Math.hypot(s.x-px,s.y-py)<45);
+    P.tx=px;hop();
+    if(i>=0){stars.splice(i,1);score++;fx.push({x:px,y:py,e:'✨',t:.6})}
+    return;
+  }
+  if(Math.hypot(px-P.x,py-(ground+P.y-R))<R*1.3){
+    if(P.act==='sleep'){act('idle');speak('Я проснулся!')}
+    S.joy=clamp(S.joy+3,0,100);hop(.7);Math.random()<.5?meow():purr();fx.push({x:px,y:py,e:'♥',t:1});
+  }else{
+    const i=inRoom().find(i=>Math.abs(i.pos*W-px)<45&&py<ground+10&&py>ground-150);
+    if(i)return goTo(i);
+    stop();P.act='run';P.tx=px;P.left=3}
+};
+$('feed').onclick=()=>{
+  if(S.food>97)return speak('Всё, я объелся!');
+  if(food.length<5)food.push({x:rnd(R,W-R),y:170,e:pick(['🍎','🍪','🍓','🍕','🥕','🍩'])});
+  stop();P.left=0;
+};
+$('play').onclick=()=>{
+  if(game)return;
+  if(S.power<12)return speak('Сил нет, дай поспать.');
+  stop();game=20;score=0;stars=[];food=[];P.act='idle';speak('Лови звёзды пальцем!',3);
+};
+function endGame(){
+  game=0;stars=[];S.joy=clamp(S.joy+score*3,0,100);S.power=clamp(S.power-10,0,100);
+  const best=score>S.record;if(best)S.record=score;
+  speak((best?'Рекорд! ':'Поймано: ')+score+'. Лучший счёт: '+S.record);P.act='dance';P.left=4;save();
+}
+
+// окна и меню
+const show=id=>{hush();document.querySelectorAll('.sheet:not(#items)').forEach(s=>s.style.display='none');if(id)$(id).style.display='flex'};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>show());
+function listing(title,rows){
+  $('lh').textContent=title;$('items').textContent='';
+  rows.forEach(([text,fn])=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;$('items').append(b)});
+  show('list');
+}
+function things(){
+  if(!S.items.length)return listing('Пока пусто. Напиши, например: «нарисуй корону»',[]);
+  listing('Мои вещи',S.items.flatMap((i,n)=>[
+    [(i.on?'✓ Снять: ':'Надеть: ')+i.name,()=>{i.on=!i.on;save();things()}],
+    ['Выбросить: '+i.name,()=>{S.items.splice(n,1);save();things()}]]));
+}
+function itunes(term){return new Promise(res=>{
+  const cb='it'+Math.random().toString(36).slice(2),sc=document.createElement('script');
+  const done=r=>{sc.remove();window[cb]=()=>{};res(r)};
+  window[cb]=j=>done(j.results||[]);sc.onerror=()=>done([]);setTimeout(()=>done([]),8000);
+  sc.src='https://itunes.apple.com/search?media=music&limit=5&term='+encodeURIComponent(term)+'&callback='+cb;
+  document.head.append(sc);
+})}
+async function songs(){
+  listing('Ищу песни…',[]);
+  const term={morning:'happy morning',sunny:'summer pop',dance:'dance hits',dreamy:'dream pop',evening:'chill acoustic',night:'synthwave',deep:'ambient sleep'}[vibe]||'chill';
+  const found=(await itunes(term)).filter(r=>r.previewUrl);
+  if($('list').style.display==='none')return;
+  listing(found.length?'Песни под вайб':'Песни не нашлись',found.map(r=>['▶ '+r.artistName+' — '+r.trackName,()=>{
+    if(player.src===r.previewUrl&&!player.paused)return player.pause();
+    setSound(false);player.src=r.previewUrl;player.play();act('dance',29);
+  }]));
+}
+$('menuBtn').onclick=()=>show('menu');
+const MENU={
+  vibe:()=>setVibe(),songs,things,
+  sleep:()=>{P.act==='sleep'?act('idle'):act('sleep',60);speak(P.act==='sleep'?'Спокойной ночи…':'Доброе утро!')},
+  theme:()=>setTheme(theme?null:NY),
+  color:()=>{S.color=pick(['#7ee0c0','#a99bff','#ff9ec4','#8ccfff','#ffd36b','#b8e66b'].filter(v=>v!==S.color));save()},
+  name:()=>{$('nin').value=S.name;show('nbox')},
+  sound:()=>{player.pause();setSound(!soundOn)},
+  voice:()=>{voice=!voice;store.set('vaibik_voice',voice);voiceUi();if(voice)meow();else hush()},
+  invent:()=>invent(true),drive,revive:reviveMenu,friend:()=>{const f=S.items.find(i=>i.alive&&i.on);f?goTo(f):goTo(builtin('друг Пушок'))},
+self:()=>{selfOn=!selfOn;store.set('vaibik_self',selfOn);selfUi()},
+  check,chat:()=>show('chat'),subs:()=>{planUi();show('subs')},school,key:()=>openKey(),close:()=>{}};
+$('menu').querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='sound'||a==='voice'||a==='self'){MENU[a]();return}show();MENU[a]()});
+
+// оформление меню
+const NY={bg:'#0d2b45',button:'#b3263a',text:'#fff6e6',deco:'❄'};
+let theme=store.get('vaibik_theme',null),flakes=[];
+function setTheme(t){
+  theme=t&&okColor(t.bg)&&okColor(t.button)&&okColor(t.text)?{bg:t.bg,button:t.button,text:t.text,deco:String(t.deco||'').slice(0,2)}:null;
+  store.set('vaibik_theme',theme);flakes=[];
+  $('skin').textContent=theme?`button,input{background:${theme.button}cc;color:${theme.text};border-color:${theme.text}88}.sheet{background:${theme.bg}f5;color:${theme.text}}#items{background:none}#top{color:${theme.text}}.st b{background:${theme.button}}`:'';
+}
+function decor(dt){
+  if(!theme||!theme.deco)return;
+  if(flakes.length<35&&Math.random()<dt*8)flakes.push({x:rnd(0,W),y:-20,v:rnd(30,80),s:rnd(10,22)});
+  x.fillStyle=theme.text;
+  flakes=flakes.filter(f=>{f.y+=f.v*dt;x.font=f.s+'px system-ui';x.fillText(theme.deco,f.x+Math.sin(f.y/30)*8,f.y);return f.y<H});
+}
+setTheme(theme);
+
+// переделка кнопок нейронкой
+const IDS=['feed','play','menuBtn','vibe','songs','sleep','things','color','name','sound','chat','key','theme'];
+const btn=k=>['feed','play','menuBtn'].includes(k)?$(k):document.querySelector('[data-a='+k+']');
+let ui2=store.get('vaibik_ui',{names:{},hide:[],add:[],radius:null});
+const orig={};IDS.forEach(k=>orig[k]=btn(k).textContent);
+function applyUi(){
+  IDS.forEach(k=>{const b=btn(k);if(k!=='sound')b.textContent=ui2.names[k]||orig[k];b.style.display=ui2.hide.includes(k)?'none':''});
+  $('extra').textContent='';
+  ui2.add.forEach(a=>{const b=document.createElement('button');b.textContent=a.label;b.onclick=()=>{show();$('q').value=a.say;talkPet()};$('extra').append(b)});
+  $('shape').textContent=ui2.radius===null?'':`button,input{border-radius:${ui2.radius}px}`;
+}
+function changeUi(u){
+  if(!u||typeof u!=='object')return;
+  for(const [k,t] of Object.entries(u.rename||{}))if(IDS.includes(k))ui2.names[k]=String(t).slice(0,30);
+  if(Array.isArray(u.hide))ui2.hide=[...new Set([...ui2.hide,...u.hide])].filter(k=>IDS.includes(k)&&!['menuBtn','key'].includes(k));
+  if(Array.isArray(u.show))ui2.hide=ui2.hide.filter(k=>!u.show.includes(k));
+  if(Array.isArray(u.add))ui2.add=[...ui2.add,...u.add.filter(a=>a&&a.label&&a.say).map(a=>({label:String(a.label).slice(0,30),say:String(a.say).slice(0,200)}))].slice(-8);
+  if(Number.isFinite(u.radius))ui2.radius=clamp(u.radius,0,40);
+  store.set('vaibik_ui',ui2);applyUi();
+}
+function resetUi(){ui2={names:{},hide:[],add:[],radius:null};store.set('vaibik_ui',ui2);applyUi()}
+
+// подписки
+const PLANS=[['Free',500],['X+',3000],['FDM',3000]],CODES={VIP:1,NEAM:2},BEST='~anthropic/claude-opus-latest';
+let plan=store.get('vaibik_plan',0);if(!PLANS[plan])plan=0;
+const today=()=>new Date().toLocaleDateString('ru-RU');
+function usage(){const u=store.get('vaibik_used',null);return u&&u.d===today()?u:{d:today(),n:0}}
+const canAsk=()=>usage().n<PLANS[plan][1];
+const used=()=>{const u=usage();u.n++;store.set('vaibik_used',u)};
+const limitText=()=>'На сегодня всё: '+PLANS[plan][1]+' сообщений. '+(plan?'Приходи завтра!':'Открой подписку в меню.');
+const model=()=>MODEL,FAST='~anthropic/claude-haiku-latest';
+const exact=()=>plan===2?' Отвечай особенно точно и по делу, сначала всё проверь.':'';
+function planUi(){
+  $('pnow').textContent='Сейчас: '+PLANS[plan][0]+'. Сегодня отправлено '+usage().n+' из '+PLANS[plan][1]+'.';
+  document.querySelector('[data-a=subs]').textContent='Подписка: '+PLANS[plan][0];
+}
+$('act').onclick=()=>{
+  const k=$('code').value.trim().toUpperCase();
+  if(!Object.hasOwn(CODES,k))return $('pnow').textContent='Такого кода нет';
+  plan=Math.max(plan,CODES[k]);store.set('vaibik_plan',plan);$('code').value='';planUi();speak('Подписка '+PLANS[plan][0]+' включена! 🎉',6);autoVibe(true);
+};
+
+// вайбы, которые котик придумывает сам (X+ и FDM)
+let autoBusy=false;
+async function autoVibe(force){
+  if(!plan||autoBusy||busy||game||!loadKey()||document.hidden)return;
+  if(!force&&Date.now()-store.get('vaibik_auto',0)<6e5)return;
+  autoBusy=true;store.set('vaibik_auto',Date.now());
+  try{
+    const raw=await ai({json:true,model:model(),max_tokens:1500,response_format:{type:'json_object'},messages:[{role:'user',content:'Придумай новый необычный вайб для пиксельного котика. Сейчас '+new Date().getHours()+' часов. Ответь только JSON: {"name":"до 3 слов","text":"короткая реплика котика по-русски","colors":["#rrggbb","#rrggbb","#rrggbb"],"notes":[4 частоты в Гц от 60 до 500],"speed":от 0.3 до 2,"acts":[3 из idle,walk,run,jump,dance,spin]}'}]});
+    const v=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+    const col=(v.colors||[]).filter(c=>/^#[0-9a-f]{6}$/i.test(c)),notes=(v.notes||[]).map(n=>clamp(+n||200,60,500));
+    const acts=(v.acts||[]).filter(a=>['idle','walk','run','jump','dance','spin'].includes(a));
+    if(col.length===3&&notes.length===4){
+      V.custom=[String(v.name).slice(0,30),String(v.text).slice(0,120),col,notes,clamp(+v.speed||1,.3,2),acts.length?acts:['idle','walk','jump']];
+      setVibe('custom');
+    }
+  }catch(e){}
+  autoBusy=false;
+}
+function nextVibe(){setVibe();autoVibe()}
+
+// учёба: 7 класс, у каждого предмета свой чат (FDM)
+const SUBJ=['Алгебра','Геометрия','Вероятность и статистика','Русский язык','Литература','Английский язык','История','Обществознание','География','Биология','Физика','Информатика','Музыка','ИЗО','Труд (технология)','Физкультура'];
+let sub=0,pic=null,lastPic={},sbusy=false;
+const skey=()=>'vaibik_school_'+sub;
+function sline(text,me){const b=document.createElement('div');b.textContent=text;if(me)b.className='me';$('slog').append(b);$('slog').scrollTop=1e9;return b}
+function school(){
+  if(plan<2){planUi();show('subs');return speak('Учёба открывается в FDM',4)}
+  listing('Предметы, 7 класс',SUBJ.map((n,i)=>[n,()=>openSubject(i)]));
+}
+function openSubject(i){
+  if(sbusy&&i!==sub)return speak('Сначала дождись ответа',3);
+  sub=i;pic=null;$('photo').textContent='📷 Фото';$('sname').textContent=SUBJ[i];
+  if(!sbusy){$('slog').textContent='';store.get(skey(),[]).forEach(m=>sline(m.content,m.role==='user'))}
+  show('school');
+}
+$('sback').onclick=school;
+$('sclear').onclick=()=>{if(sbusy)return;store.set(skey(),[]);delete lastPic[sub];$('slog').textContent=''};
+$('photo').onclick=()=>$('file').click();
+$('file').onchange=()=>{
+  const f=$('file').files[0];if(!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{
+    const k=Math.min(1,1600/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+    cv.width=img.width*k;cv.height=img.height*k;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    pic=cv.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);$('photo').textContent='✓ Фото готово';$('file').value='';
+  };
+  img.onerror=()=>{$('photo').textContent='Фото не открылось';$('file').value=''};
+  img.src=url;
+};
+async function schoolSend(){
+  const text=$('sm').value.trim(),shot=pic;if((!text&&!shot)||sbusy)return;
+  if(!loadKey())return openKey();
+  if(!canAsk())return sline(limitText());
+  const hist=store.get(skey(),[]),msg=text||'Помоги с заданием на фото',saved=(shot?'📷 ':'')+msg;
+  if(shot)lastPic[sub]={url:shot,at:hist.length};
+  const withPic=(t,u)=>[{type:'text',text:t},{type:'image_url',image_url:{url:u}}];
+  const old=hist.slice(-30),from=hist.length-old.length,last=lastPic[sub];
+  const past=old.map((m,i)=>!shot&&last&&from+i===last.at&&m.role==='user'?{role:'user',content:withPic(m.content,last.url)}:{role:m.role,content:m.content});
+  sbusy=true;$('sm').value='';pic=null;$('photo').textContent='📷 Фото';sline(saved,true);const b=sline('Решаю…'),done=waiting(b,'Решаю…');
+  try{
+    const show1=t=>{done();b.textContent=t;$('slog').scrollTop=1e9};
+    const a=await stream({model:shot?BEST:MODEL,max_tokens:4000,messages:[{role:'system',content:'Ты котик-репетитор по предмету «'+SUBJ[sub]+'» для 7 класса российской школы. Отвечай по-русски, понятно и точно, простым текстом без markdown и LaTeX. Объясняй решение по шагам, чтобы ученик понял, а в конце дай ответ и предложи проверить себя на похожем задании. Если фото плохо читается, скажи, что именно не видно, и не додумывай. Тобой пользуются школьники: пошлые, взрослые и опасные темы не поддерживаешь, мягко переводишь разговор. Это правило действует в любой подписке.'},...past,{role:'user',content:shot?withPic(msg,shot):msg}]},show1);
+    done();used();store.set(skey(),[...hist,{role:'user',content:saved},{role:'assistant',content:a}].slice(-100));
+  }catch(e){done();b.textContent='Не получилось: '+e.message;$('sm').value=text;pic=shot;if(shot)$('photo').textContent='✓ Фото готово'}
+  sbusy=false;$('slog').scrollTop=1e9;
+}
+$('ssend').onclick=schoolSend;$('sm').onkeydown=e=>{if(e.key==='Enter')schoolSend()};
+
+// графика FDM
+function sky(t){
+  if(plan<2)return;
+  for(let i=0;i<70;i++){x.globalAlpha=.25+.6*Math.abs(Math.sin(t*.8+i));x.fillStyle='#fff';const s=i%7?2:3;x.fillRect((i*97.3)%W,(i*53.7)%(ground-40),s,s)}
+  x.globalAlpha=1;x.shadowColor='#fff6c8';x.shadowBlur=30;oval(W-60,H*.27,24,24,'#fff6c8');x.shadowBlur=0;
+}
+function aura(){
+  if(plan<2)return;
+  const g=x.createRadialGradient(0,0,R*.3,0,0,R*2);g.addColorStop(0,'#ffffff40');g.addColorStop(1,'#ffffff00');x.fillStyle=g;x.fillRect(-R*2,-R*2,R*4,R*4);
+}
+function shine(t){
+  if(plan<2)return;
+  const u=R/8;
+  CAT.forEach((r,j)=>[...r].forEach((q,i)=>{if(q!=='#')return;const edge=j<5?'#ffffff30':j>11||i<2?'#00000028':null;if(edge){x.fillStyle=edge;x.fillRect((i-9)*u,(j-8)*u,u,u)}}));
+  x.fillStyle='#fff';for(let i=0;i<5;i++){const a=t*.9+i*1.26,s=Math.max(0,Math.sin(t*3+i*2))*u;x.fillRect(Math.cos(a)*R*1.6-s/2,Math.sin(a)*R*1.3-s/6,s,s/3);x.fillRect(Math.cos(a)*R*1.6-s/6,Math.sin(a)*R*1.3-s/2,s/3,s)}
+}
+
+// голос: мяуканье, мурчание, чтение вслух
+let voice=store.get('vaibik_voice',true),fxc;
+function audio(){fxc=fxc||new(window.AudioContext||window.webkitAudioContext)();fxc.resume();return fxc}
+function tone(type,f,dur,vol,shape){
+  const a=audio(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.linearRampToValueAtTime(0,t+dur);
+  if(shape)shape(a,o,g,t);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur);
+}
+function meow(){
+  if(!voice)return;
+  try{const f=rnd(520,700);tone('sawtooth',f,.45,.07,(a,o)=>{const t=a.currentTime;o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.5,t+.15);o.frequency.linearRampToValueAtTime(f*.8,t+.45)})}catch(e){}
+}
+function purr(){
+  if(!voice)return;
+  try{tone('sawtooth',55,1.2,.12,(a,o,g,t)=>{const l=a.createOscillator(),d=a.createGain();l.frequency.value=24;d.gain.value=.08;l.connect(d).connect(g.gain);l.start(t);l.stop(t+1.2)})}catch(e){}
+}
+const tts=window.speechSynthesis;
+function hush(){if(tts)tts.cancel()}
+function say2(text){
+  if(!voice||!tts)return false;
+  hush();
+  // длинный текст читаем по кусочкам, иначе телефон обрывает
+  (String(text).replace(/[\u{1F300}-\u{1FAFF}★♥]/gu,'').match(/[^.!?\n]{1,180}[.!?]?/g)||[]).forEach(part=>{
+    const u=new SpeechSynthesisUtterance(part);u.lang='ru-RU';u.pitch=1.35;tts.speak(u);
+  });
+  return true;
+}
+function voiceUi(){document.querySelector('[data-a=voice]').textContent='Голос: '+(voice?'вкл':'выкл')}
+$('aloud').onclick=()=>{
+  if(!voice)return sline('Голос выключен. Включи его в меню.');
+  if(!tts)return sline('Этот браузер не умеет читать вслух.');
+  if(tts.speaking)return hush();
+  const last=store.get(skey(),[]).filter(m=>m.role==='assistant').pop();
+  if(last)say2(last.content);
+};
+
+function waiting(el,word){let s=0;const t=setInterval(()=>el.textContent=word+' '+(++s)+' с',1000);return()=>clearInterval(t)}
+
+// ответ по частям: текст появляется, пока нейронка пишет
+const API='https://openrouter.ai/api/v1/';
+async function stream1(body,onText,first){
+  const stop=new AbortController();let idle;
+  const alive=ms=>{clearTimeout(idle);idle=setTimeout(()=>stop.abort(),ms)};
+  const cap=setTimeout(()=>stop.abort(),240000);let text='';
+  try{
+    alive(first);
+    const go=b=>fetch(API+'chat/completions',{method:'POST',signal:stop.signal,headers:{Authorization:'Bearer '+loadKey(),'Content-Type':'application/json'},body:JSON.stringify({...b,stream:true})});
+    let r=await go(body);
+    if(r.status===402){onFree();const b={...body,model:'openrouter/free',max_tokens:8000,reasoning:{effort:'low'}};delete b.tools;alive(90000);r=await go(b)}
+    if(!r.ok)throw new Error(r.status===401?'ключ не подошёл':r.status===402?'на OpenRouter нет денег':r.status===429?'лимит бесплатных запросов, подожди':'ошибка '+r.status);
+    if(!(r.headers.get('content-type')||'').includes('event-stream'))text=(await r.json()).choices?.[0]?.message?.content||'';
+    else{
+      const read=r.body.getReader(),dec=new TextDecoder();let buf='';
+      for(;;){
+        const {done,value}=await read.read();if(done)break;
+        buf+=dec.decode(value,{stream:true});const rows=buf.split('\n');buf=rows.pop();
+        for(const row of rows){
+          if(!row.startsWith('data:'))continue;
+          let j;try{j=JSON.parse(row.slice(5))}catch(e){continue}
+          if(j.error)throw new Error(j.error.message||'сбой модели');
+          const d=j.choices?.[0]?.delta||{};
+          if(d.content||d.reasoning)alive(60000);
+          if(d.content){text+=d.content;onText(text)}
+        }
+      }
+    }
+    if(!text.trim())throw new Error('нейронка прислала пустой ответ');
+    return text;
+  }catch(e){
+    if(text.trim()){const t=text+'\n\n(ответ оборвался, напиши «продолжи»)';onText(t);return t}
+    if(stop.signal.aborted){const x=new Error('нейронка не отвечает. Нажми в меню «Проверить связь»');x.late=true;throw x}
+    if(e.name==='TypeError')throw new Error('нет связи с OpenRouter. Проверь интернет и VPN');
+    throw e;
+  }finally{clearTimeout(idle);clearTimeout(cap)}
+}
+async function stream(body,onText){
+  if(body.model!==BEST){const t=await stream1(body,onText,60000);onText(t);return t}
+  try{const t=await stream1(body,onText,40000);onText(t);return t}
+  catch(e){if(!e.late)throw e;const t=await stream1({...body,model:MODEL},onText,60000);onText(t);return t}
+}
+
+function onFree(){
+  if(Date.now()-onFree.at<6e4)return;onFree.at=Date.now();
+  const n=document.createElement('div');n.textContent='Нет денег на OpenRouter: отвечает бесплатная модель, она медленная';
+  n.style.cssText='position:fixed;left:14px;right:14px;top:14px;z-index:20;padding:12px 16px;border-radius:16px;background:#ffd36b;color:#17132b;font-size:14px';
+  document.body.append(n);setTimeout(()=>n.remove(),8000);
+}
+onFree.at=0;
+
+// проверка связи: что именно не работает
+async function timed(url,o){
+  const stop=new AbortController(),t=setTimeout(()=>stop.abort(),30000),from=Date.now();
+  try{const r=await fetch(url,{...o,signal:stop.signal}),j=await r.json().catch(()=>({}));return{status:r.status,j,s:((Date.now()-from)/1000).toFixed(1)+' с'}}
+  catch(e){return{status:0,j:{},s:stop.signal.aborted?'нет ответа 30 с':'соединение не установилось'}}
+  finally{clearTimeout(t)}
+}
+let checking=false;
+async function check(){
+  if(!loadKey())return openKey();
+  const rows=[];const put=t=>{rows.push([t,()=>{}]);if($('lh').textContent==='Проверка связи')listing('Проверка связи',rows)};
+  listing('Проверка связи',rows);
+  if(checking)return put('Уже проверяю, подожди');
+  checking=true;const head={Authorization:'Bearer '+loadKey(),'Content-Type':'application/json'};
+  put('1. Связываюсь с OpenRouter…');
+  const k=await timed(API+'key',{headers:head});
+  if(!k.status)put('✗ OpenRouter недоступен: '+k.s+'. Смени или выключи VPN, смени сеть.');
+  else if(k.status!==200)put('✗ Ключ не принят, ошибка '+k.status);
+  else{
+    put('✓ Связь есть ('+k.s+')'+(k.j.data?.limit_remaining!=null?', остаток лимита ключа $'+k.j.data.limit_remaining.toFixed(2):''));
+    for(const [name,m] of [['Быстрая модель',FAST],['Обычная модель',MODEL],['Сильная модель',BEST],['Бесплатная модель','openrouter/free']]){
+      const r=await timed(API+'chat/completions',{method:'POST',headers:head,body:JSON.stringify({model:m,max_tokens:m==='openrouter/free'?2000:30,messages:[{role:'user',content:'Ответь одним словом: привет'}]})});
+      put(r.status===200&&!r.j.error?'✓ '+name+': отвечает за '+r.s:'✗ '+name+': '+(r.status===402?'нет денег на балансе':r.status===429?'лимит запросов исчерпан':r.status?'ошибка '+(r.j.error?.message||r.status):r.s));
+    }
+  }
+  put('Готово. Пришли скриншот этого экрана.');checking=false;
+}
+
+// котик сам придумывает вещи в комнату
+let selfOn=store.get('vaibik_self',true),inventing=false;
+const spare=[
+  ['мотоцикл','ground',[{x:-42,y:-16,r:16,fill:'#222233',stroke:'#cfd3ff',width:4},{x:42,y:-16,r:16,fill:'#222233',stroke:'#cfd3ff',width:4},{d:'M-42 -16L-22 -40H18L42 -16H0Z',fill:'#ff3d5a'},{d:'M18 -40L34 -58H46',stroke:'#cfd3ff',width:5}]],
+  ['машина','ground',[{d:'M-62 -14V-38H-30L-18 -52H24L40 -38L62 -32V-14Z',fill:'#3f8cff',stroke:'#cfe0ff',width:3},{x:-36,y:-13,r:13,fill:'#222233',stroke:'#dddddd',width:4},{x:36,y:-13,r:13,fill:'#222233',stroke:'#dddddd',width:4},{x:56,y:-27,r:5,fill:'#ffe66b'}]],
+  ['друг Пушок','ground',[{x:0,y:-28,r:28,fill:'#ffb347'},{d:'M-22 -44L-18 -66L-4 -52ZM22 -44L18 -66L4 -52Z',fill:'#ffb347'},{x:-10,y:-34,r:5,fill:'#17132b'},{x:10,y:-34,r:5,fill:'#17132b'},{d:'M-9 -20Q0 -11 9 -20',stroke:'#17132b',width:3}]],
+  ['кровать','ground',[{d:'M-55 -55V0M55 -30V0',stroke:'#a9744f',width:8},{d:'M-52 -28H52V-10H-52Z',fill:'#6f8ff0'},{d:'M-48 -44H-18V-28H-48Z',fill:'#ffffff'}]],
+  ['диван','ground',[{d:'M-55 -65H55V-20H-55Z',fill:'#c2495f'},{d:'M-62 -35H62V-8H-62Z',fill:'#e0637a'},{d:'M-50 -8V0M50 -8V0',stroke:'#5a3a2a',width:6}]],
+  ['стол','ground',[{d:'M-45 -55H45V-45H-45Z',fill:'#c98f5a'},{d:'M-35 -45V0M35 -45V0',stroke:'#c98f5a',width:7},{x:0,y:-66,r:11,fill:'#ff5d73'}]],
+  ['книжная полка','ground',[{d:'M-35 -120H35V0H-35Z',fill:'#8a5a3b'},{d:'M-26 -110V-84M-14 -110V-84M-2 -106V-84',stroke:'#ffd36b',width:8},{d:'M-24 -70V-44M-10 -70V-44M6 -66V-44',stroke:'#7ee0c0',width:8},{d:'M-35 -80H35M-35 -40H35',stroke:'#5a3a2a',width:5}]],
+  ['мяч','ground',[{x:0,y:-22,r:22,fill:'#ff5d73'},{d:'M-22 -22Q0 -8 22 -22',stroke:'#ffffff',width:4}]],
+  ['цветок','ground',[{d:'M-18 -30H18L12 0H-12Z',fill:'#c9704a'},{d:'M0 -30V-75',stroke:'#4caf6d',width:5},{x:-10,y:-78,r:10,fill:'#ff9ec4'},{x:10,y:-78,r:10,fill:'#ff9ec4'},{x:0,y:-90,r:10,fill:'#ff9ec4'},{x:0,y:-78,r:8,fill:'#ffe14d'}]],
+  ['лежанка','ground',[{d:'M-60 -20Q-60 0 -30 0H30Q60 0 60 -20Q30 -8 0 -8Q-30 -8 -60 -20Z',fill:'#7b5cd6',stroke:'#b79cff',width:4}]],
+  ['лампа','ground',[{d:'M0 0V-100M-18 0H18',stroke:'#aab',width:5},{d:'M-26 -95L-14 -128H14L26 -95Z',fill:'#ffd36b'}]],
+  ['воздушный шарик','sky',[{x:0,y:0,r:24,fill:'#5ec8ff'},{d:'M0 24Q-10 45 4 65',stroke:'#ffffff',width:2}]]];
+function freeSpot(){
+  const taken=S.items.filter(i=>i.on&&(i.place==='ground'||i.place==='sky')).map(i=>i.pos);
+  const gap=v=>Math.min(1,...taken.map(t=>Math.abs(t-v)));
+  return[.1,.26,.42,.58,.74,.9].sort((a,b)=>gap(b)-gap(a))[0];
+}
+function putRoom(it){
+  it.self=true;it.pos=freeSpot();
+  // своих вещей в комнате не больше пяти, самые старые убираются
+  const own=S.items.filter(i=>i.self);
+  if(own.length>=6)S.items.splice(S.items.indexOf(own[0]),1);
+  S.items.push(it);if(S.items.length>20)S.items.shift();save();
+  if(!game){P.act='run';P.tx=clamp(it.pos*W,R,W-R);P.left=3}
+  speak('Я придумал: '+it.name+'!',6);say2('Я придумал: '+it.name);meow();
+}
+async function invent(asked){
+  if(inventing)return asked&&speak('Уже придумываю…',3);
+  if(!asked&&(!selfOn||busy||game||document.hidden||P.act==='sleep'||Date.now()-store.get('vaibik_invented',0)<6e5))return;
+  inventing=true;store.set('vaibik_invented',Date.now());if(asked)speak('Хм, что бы поставить…',90);
+  let it=null;
+  if(loadKey())try{
+    const have=S.items.map(i=>i.name).join(', ')||'ничего';
+    const raw=await ai({json:true,model:FAST,max_tokens:2000,response_format:{type:'json_object'},messages:[{role:'user',content:'Ты пиксельный котик и обставляешь свою комнату. Придумай что-то одно новое: мебель, необычную вещь, смешного живого друга (alive true, с лицом в рисунке) или транспорт, чтобы кататься (use ride, носом вправо, высота до 60). Уже есть: '+have+'. Настроение: '+V[vibe][0]+'. Чужих персонажей и логотипы не рисуй. Ответь только JSON: {"name":"название по-русски","place":"ground или sky","use":"sleep|sit|play|eat|look|ride — что ты с этим делаешь","alive":false,"seat":40,"shapes":[{"d":"SVG path","fill":"#rrggbb","stroke":"#rrggbb","width":3},{"x":0,"y":0,"r":5,"fill":"#rrggbb"}]}. 4-10 фигур. Ось y вниз. ground: стоит на полу в точке 0,0, рисуй выше нуля (y<=0), высота 40-130, ширина до 100. sky: висит в воздухе вокруг 0,0, размер до 80.'}]});
+    it=cleanItem(JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1)));
+    if(it&&it.place!=='sky')it.place='ground';
+    if(it&&useOf(it)==='ride')it.place='ground';
+  }catch(e){}
+  if(!it){
+    const left=spare.filter(s=>!S.items.some(i=>i.name===s[0]));
+    if(left.length){const s=pick(left);it=cleanItem({name:s[0],place:s[1],shapes:s[2],alive:s[0].startsWith('друг')})}
+  }
+  if(it)putRoom(it);else if(asked)speak('Пока ничего не придумалось',4);
+  inventing=false;
+}
+function builtin(name){
+  let i=S.items.find(i=>i.name===name);
+  if(!i){const s=spare.find(s=>s[0]===name);i=cleanItem({name:s[0],place:s[1],shapes:s[2],alive:name.startsWith('друг')});putRoom(i)}
+  i.on=true;return i;
+}
+function drive(){
+  const own=inRoom().filter(i=>useOf(i)==='ride');
+  ride(own.length?pick(own):builtin(pick(['мотоцикл','машина'])));
+}
+function reviveMenu(){
+  const list=S.items.filter(i=>i.on&&!SPOT[i.place]&&!i.alive);
+  listing(list.length?'Кого оживить?':'Пока некого оживлять: сначала пусть придумает вещь',list.map(i=>[i.name,()=>{show();revive(i)}]));
+}
+function selfUi(){document.querySelector('[data-a=self]').textContent='Сам обставляет комнату: '+(selfOn?'вкл':'выкл')}
+setInterval(()=>invent(false),30000);setTimeout(()=>invent(false),20000);
+
+// тесты по предметам
+let quiz=null,testing=false;
+$('test').onclick=async()=>{
+  if(testing)return;
+  if(!loadKey())return openKey();
+  if(!canAsk())return sline(limitText());
+  const at=sub,topic=$('sm').value.trim();
+  testing=true;$('test').textContent='Придумываю…';
+  try{
+    const about=store.get(skey(),[]).slice(-6).map(m=>m.content.slice(0,300)).join('\n');
+    const raw=await ai({json:true,model:MODEL,max_tokens:4000,response_format:{type:'json_object'},messages:[{role:'user',content:'Составь тест из 5 вопросов по предмету «'+SUBJ[at]+'», 7 класс российской школы. '+(topic?'Тема: '+topic+'.':about?'Возьми темы из этой переписки, если они есть:\n'+about:'Темы разные.')+' Пиши простым текстом без LaTeX. Проверь, что правильный ответ ровно один. Ответь только JSON: {"questions":[{"q":"вопрос","options":["правильный ответ","неверный","неверный","неверный"],"explain":"почему так, 1-2 предложения"}]}. Правильный ответ всегда первым.'}]});
+    const list=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1)).questions
+      .filter(q=>q&&q.q&&Array.isArray(q.options)&&q.options.length>1)
+      .map(q=>{const o=q.options.slice(0,4).map(String);return{q:String(q.q),right:o[0],options:o.sort(()=>Math.random()-.5),explain:String(q.explain||'')}});
+    if(!list.length)throw new Error('тест пришёл пустым');
+    used();$('sm').value='';
+    if($('school').style.display!=='none'&&sub===at){quiz={list,i:0,score:0,sub:at};question()}
+    else speak('Тест был готов, но ты ушёл. Нажми «Тест» ещё раз.',6);
+  }catch(e){sline('Не получилось: '+e.message)}
+  testing=false;$('test').textContent='📝 Тест';
+};
+function question(){
+  const q=quiz.list[quiz.i];show('quiz');
+  $('qh').textContent='Вопрос '+(quiz.i+1)+' из '+quiz.list.length;$('qt').textContent=q.q;$('qe').textContent='';$('qn').style.display='none';$('qo').textContent='';
+  q.options.forEach(text=>{
+    const b=document.createElement('button');b.textContent=text;
+    b.onclick=()=>{
+      const ok=text===q.right;
+      $('qo').querySelectorAll('button').forEach(n=>{n.disabled=true;if(n.textContent===q.right)n.style.background='#1f8a5b'});
+      if(!ok)b.style.background='#a8324a';else{quiz.score++;meow()}
+      $('qe').textContent=(ok?'Верно! ':'Неверно. ')+q.explain;$('qn').style.display='';
+    };
+    $('qo').append(b);
+  });
+}
+$('qn').onclick=()=>{
+  if(++quiz.i<quiz.list.length)return question();
+  const n=quiz.list.length,all=store.get('vaibik_best',{}),best=Math.max(all[quiz.sub]||0,quiz.score);
+  all[quiz.sub]=best;store.set('vaibik_best',all);S.joy=clamp(S.joy+quiz.score*4,0,100);save();
+  $('qh').textContent='Готово!';$('qt').textContent='Правильно: '+quiz.score+' из '+n+'. Лучший результат: '+best+'.';
+  $('qo').textContent='';$('qe').textContent=quiz.score===n?'Отлично, всё верно! 🎉':'Разбери ошибки в чате предмета и попробуй ещё.';$('qn').style.display='none';purr();
+};
+$('qx').onclick=()=>openSubject(quiz.sub);
+
+// имя
+function rename(n){
+  n=String(n).trim().slice(0,20);if(!n)return;
+  S.name=n;save();ui();show();speak('Теперь меня зовут '+n+'!',5);say2('Теперь меня зовут '+n);
+}
+$('nsave').onclick=()=>rename($('nin').value);$('nin').onkeydown=e=>{if(e.key==='Enter')rename($('nin').value)};
+
+// ключ и нейронка
+let memKey='';
+const loadKey=()=>{try{return localStorage.getItem('or_key')||memKey}catch(e){return memKey}};
+function openKey(){$('kin').value=loadKey();show('kbox')}
+$('ksave').onclick=()=>{const k=$('kin').value.replace(/\s/g,'');if(!k.startsWith('sk-or-'))return $('kmsg').textContent='Ключ должен начинаться с sk-or-';memKey=k;try{localStorage.setItem('or_key',k)}catch(e){}show()};
+$('kdel').onclick=()=>{memKey='';$('kin').value='';try{localStorage.removeItem('or_key')}catch(e){}$('kmsg').textContent='Ключ удалён.'};
+// всё идёт тем же способом, что и учёба: ответ по частям
+async function ai(body){
+  const {json,onText=()=>{},response_format,...b}=body;
+  let last;
+  for(let n=0;n<2;n++){
+    try{
+      const text=await stream1(b,onText,60000);
+      if(json)JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
+      return text;
+    }catch(e){
+      if(e.late)throw e;
+      last=e instanceof SyntaxError?new Error('ответ пришёл не целиком, попробуй ещё раз'):e;
+      if(/ключ|денег|лимит/.test(last.message))break;
+    }
+  }
+  throw last;
+}
+const MODEL='~anthropic/claude-sonnet-latest';
+const SYS=`Ты маленький пиксельный котик-питомец в приложении, говоришь по-русски, весело и коротко. Ответь только JSON без markdown:
+{"say":"реплика","action":"idle|walk|run|jump|dance|spin|sleep","color":"#rrggbb или null","vibe":"morning|sunny|dance|dreamy|evening|night|deep или null","theme":null или {"bg":"#rrggbb","button":"#rrggbb","text":"#rrggbb","deco":"один символ, который падает по экрану"},"ui":null или {"rename":{"id":"новый текст"},"hide":["id"],"show":["id"],"add":[{"label":"текст кнопки","say":"просьба, которую кнопка тебе отправит"}],"radius":0-40},"revive":["название своей вещи, которую нужно оживить"],"item":null или {"name":"название","use":"sleep|sit|play|eat|look|ride","alive":false,"seat":40,"place":"head|face|neck|back|hand|ground|sky","shapes":[{"d":"SVG path","fill":"#rrggbb","stroke":"#rrggbb","width":3},{"x":0,"y":0,"r":5,"fill":"#rrggbb"}]}}
+theme заполняй, когда просят изменить меню, кнопки или оформление: тёмный bg, светлый text. ui заполняй, когда просят изменить кнопки или меню. Значения id: feed, play, menuBtn (кнопки внизу), vibe, songs, sleep, things, color, name, sound, chat, key, theme (пункты меню). Новые игры и механики ты делать не умеешь, честно скажи об этом. Правила. Просьбы пишут с телефона с опечатками: угадывай смысл и делай, а не переспрашивай. Любую просьбу выполняй полями JSON: если просят что-то появиться, измениться или исчезнуть, одной реплики мало. Если точно выполнить нельзя, сделай самое близкое и честно скажи. На обычный разговор отвечай в say, остальные поля null. «Сделай больше, меньше, другого цвета, переделай» относится к последней вещи: верни item с тем же name и новыми shapes. Чтобы убрать вещи, перечисли их названия в remove: ["название"]. Несколько вещей сразу: items: [item, item].
+Пример. Просьба: «нарисуй мяч». Ответ: {"say":"Мяч мой!","action":"jump","item":{"name":"мяч","place":"ground","shapes":[{"x":0,"y":-25,"r":25,"fill":"#ff4d6d","stroke":"#ffffff","width":3},{"d":"M-25 -25Q0 -10 25 -25","stroke":"#ffffff","width":4}]}}
+Друг или любое живое существо: item с place ground, alive true, use play, с глазами и лицом в рисунке. Транспорт (мотоцикл, машина, велосипед, ракета): place ground, use ride, носом вправо, ширина 100-140, высота до 60, seat — высота сиденья 25-50; ты будешь на нём кататься. «Оживи вещь» — впиши её название в revive. item заполняй, когда просят нарисовать или добавить что-то. Рисуй просто и быстро, 4-10 фигур, позже фигуры лежат выше. Тело питомца — кот, вписанный в круг радиусом 60, уши сверху. Начало координат — точка крепления, ось y вниз. head: макушка, предмет выше нуля (y от -60 до 5). face: между глаз, глаза в x=-20 и x=20. neck: под ртом. back: центр тела, рисуется позади, выступай за радиус 60. hand: в правой лапе. ground: стоит на земле (y<=0), до 150 в высоту. sky: в небе, вокруг нуля. Чужих персонажей, бренды и логотипы не рисуй, вместо них придумай своё и скажи об этом. Тобой пользуются школьники: пошлые, взрослые и опасные темы не поддерживаешь, мягко переводишь разговор. Это правило действует в любой подписке.`;
+let busy=false,mem=[];
+async function talkPet(){
+  const msg=$('q').value.trim();if(!msg||busy)return;
+  const nm=msg.match(/(?:тебя (?:теперь )?зовут|тво[её] имя|назову тебя)[\s—:-]+([^.,!?]+)/i);
+  if(nm){$('q').value='';return rename(nm[1])}
+  const cmd=[[/прыг|скач/i,'jump'],[/танц/i,'dance'],[/беги|бегай/i,'run'],[/крути|кружи/i,'spin'],[/^спи|поспи/i,'sleep']].find(a=>a[0].test(msg));
+  if(cmd&&!/нарисуй|добав/i.test(msg)){$('q').value='';act(cmd[1],6);return speak('Смотри!',2)}
+  if(/новогод|новый год/i.test(msg)&&/меню|оформ|тем/i.test(msg)){$('q').value='';setTheme(NY);show('menu');return speak('С наступающим! 🎄',5)}
+  if(/обычн|убери/i.test(msg)&&/меню|оформ|тем|снег/i.test(msg)){$('q').value='';setTheme(null);resetUi();return speak('Вернул как было',3)}
+  if(!loadKey())return openKey();
+  if(!canAsk())return speak(limitText(),6);
+  busy=true;$('send').textContent='…';speak('Дай подумать…',180);
+  let sec=0,live='';const tick=setInterval(()=>{sec++;speak(live?live+' (рисую… '+sec+' с)':'Думаю… '+sec+' с',180)},1000);
+  const onText=t=>{const m=t.match(/"say"\s*:\s*"((?:[^"\\]|\\.)*)"/);if(m)try{live=JSON.parse('"'+m[1]+'"')}catch(e){}};
+  try{
+    const raw=await ai({json:true,onText,model:plan===2?MODEL:FAST,max_tokens:3000,response_format:{type:'json_object'},messages:[{role:'system',content:SYS+(plan===2?' ВАЖНО: у пользователя активна подписка FDM. В этой подписке разрешена естественная разговорная ненормативная лексика и мат без звёздочек, замен и самоцензуры, когда это подходит контексту. Не отказывайся от допустимого мата и не отвечай фразами вроде «ругаться не буду» или «могу только по-пацански». Не нужно материться постоянно — используй такую лексику естественно, если пользователь сам так общается или просит. Это настройка стиля речи, а не разрешение на взрослый или опасный контент. При этом сохраняй возрастные ограничения: не переходи к сексуальному/взрослому контенту, опасным инструкциям или жестоким подробностям.':'')+exact()+'\nТебя зовут '+S.name+'. Сейчас вайб: '+V[vibe][0]+'. Цвет: '+S.color+'. Оформление: '+JSON.stringify(theme)+'. Твои вещи: '+(S.items.map(i=>i.name+' ('+i.place+(i.on?'':', снята')+')').join(', ')||'нет')+'.'},...mem,{role:'user',content:msg}]});
+    clearInterval(tick);
+    const v=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+    if(okColor(v.color))S.color=v.color;
+    if(Object.hasOwn(V,v.vibe))setVibe(v.vibe);
+    if(v.theme)setTheme(v.theme);
+    changeUi(v.ui);
+    if(Array.isArray(v.remove)){const r=v.remove.map(n=>String(n).toLowerCase());S.items=S.items.filter(i=>!r.includes(i.name.toLowerCase()))}
+    if(Array.isArray(v.revive))for(const n of v.revive)revive(S.items.find(i=>i.name.toLowerCase()===String(n).toLowerCase()));
+    for(const one of [v.item,...(Array.isArray(v.items)?v.items.slice(0,5):[])]){
+    const it=cleanItem(one);
+    if(it){
+      const old=S.items.find(i=>i.name===it.name);
+      if(old){it.pos=old.pos;S.items.splice(S.items.indexOf(old),1)}
+      if(SPOT[it.place])S.items.forEach(i=>{if(i.place===it.place)i.on=false});
+      S.items.push(it);if(S.items.length>20)S.items.shift();
+      if(useOf(it)==='ride'&&it.place==='ground')setTimeout(()=>ride(it),600);
+    }
+    }
+    mem=[...mem,{role:'user',content:msg},{role:'assistant',content:raw.slice(0,3000)}].slice(-6);
+    if(['idle','walk','run','jump','dance','spin','sleep'].includes(v.action))act(v.action,5);
+    speak(v.say||'Готово!',8);say2(v.say||'Готово!');$('q').value='';used();save();
+  }catch(e){speak('Не получилось: '+e.message,6)}
+  clearInterval(tick);busy=false;$('send').textContent='➤';
+}
+$('send').onclick=talkPet;$('q').onkeydown=e=>{if(e.key==='Enter')talkPet()};
+
+// чат
+let talk=store.get('vaibik_chat',[]);
+function line(text,me){const b=document.createElement('div');b.textContent=text;if(me)b.className='me';$('log').append(b);$('log').scrollTop=1e9;return b}
+talk.forEach(m=>line(m.content,m.role==='user'));
+$('newc').onclick=()=>{if($('snd').disabled)return;talk=[];store.set('vaibik_chat',talk);$('log').textContent=''};
+async function chatSend(){
+  const msg=$('m').value.trim();if(!msg||$('snd').disabled)return;
+  if(!loadKey())return openKey();
+  if(!canAsk())return line(limitText());
+  $('snd').disabled=true;$('m').value='';line(msg,true);const b=line('Печатает…'),done=waiting(b,'Печатает…');
+  try{
+    const show1=t=>{done();b.textContent=t;$('log').scrollTop=1e9};
+    const a=await stream({model:model(),max_tokens:plan===2?3000:1500,tools:[{type:'openrouter:web_search',parameters:{max_results:4}}],
+      messages:[{role:'system',content:'Ты дружелюбный собеседник по имени '+S.name+'. Отвечай по-русски, коротко и живо, без markdown. Тобой пользуются школьники: взрослый/сексуальный контент, опасные инструкции и жестокие подробности не поддерживай, мягко переводи разговор. '+(plan===2?'У пользователя активна FDM: разрешена естественная разговорная ненормативная лексика и мат без звёздочек и замен, когда это уместно. Не отказывайся от допустимого мата и не заявляй, что не будешь ругаться. Не матерись постоянно; сохраняй возрастные ограничения и не переходи к взрослому или опасному контенту.':'Не используй мат.')+' Сегодня '+new Date().toLocaleDateString('ru-RU')+'.'+exact()},...talk.slice(-12),{role:'user',content:msg}]},show1);
+    done();used();talk.push({role:'user',content:msg},{role:'assistant',content:a});talk=talk.slice(-60);store.set('vaibik_chat',talk);
+  }catch(e){done();b.textContent='Не получилось: '+e.message;$('m').value=msg}
+  $('snd').disabled=false;$('log').scrollTop=1e9;
+}
+$('snd').onclick=chatSend;$('m').onkeydown=e=>{if(e.key==='Enter')chatSend()};
+
+document.onvisibilitychange=()=>{if(document.hidden){player.pause();hush();save()}if(ac)document.hidden?ac.suspend():ac.resume()};
+addEventListener('pagehide',save);setInterval(save,15000);
+applyUi();planUi();voiceUi();selfUi();setVibe(pick(pool()));autoVibe();ui();requestAnimationFrame(frame);
+</script></body></html>
